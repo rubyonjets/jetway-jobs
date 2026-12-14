@@ -1,0 +1,2 @@
+class DemoJob < ApplicationJob
+end

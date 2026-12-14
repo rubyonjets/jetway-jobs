@@ -1,0 +1,2 @@
+class DemoTickJob < ApplicationJob
+end
