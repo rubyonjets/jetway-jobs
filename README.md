@@ -13,6 +13,9 @@ The engine sets up the worker route and discovers your existing jobs in
 `app/jobs` automatically. Add a schedule to `jetway.yml` to run a matching
 job on an interval.
 
+For Next.js, try the [Jetway Jobs npm preview](packages/nextjs/), which discovers
+jobs by filename and generates an App Router worker route.
+
 Follow the [Rails worker guide](https://jetway.run/docs/workers/rails) to set
 up SQS, or see the [Rails scheduler guide](https://jetway.run/docs/configuration/schedules/rails)
 for recurring jobs.

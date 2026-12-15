@@ -1,0 +1,36 @@
+{
+  "name": "jetway-jobs",
+  "version": "0.1.0",
+  "description": "Conventional SQS workers and scheduled jobs for Next.js on Jetway",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rubyonjets/jetway-jobs.git",
+    "directory": "packages/nextjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/enqueue.d.mts",
+      "default": "./src/enqueue.mjs"
+    },
+    "./next": {
+      "types": "./src/next.d.mts",
+      "default": "./src/next.mjs"
+    },
+    "./worker": "./src/worker.mjs"
+  },
+  "files": ["src", "LICENSE"],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sqs": "3.1189.0"
+  },
+  "peerDependencies": {
+    "next": "^16.0.0"
+  }
+}
