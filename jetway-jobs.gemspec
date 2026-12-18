@@ -1,6 +1,6 @@
 Gem::Specification.new do |spec|
   spec.name = "jetway-jobs"
-  spec.version = "0.1.0"
+  spec.version = "0.1.1.pre"
   spec.summary = "Run Rails background jobs on AWS Lambda with Jetway"
   spec.description = <<~TEXT
     Jetway Jobs is a Rails engine for serverless background jobs on AWS Lambda.
@@ -19,7 +19,9 @@ Gem::Specification.new do |spec|
   spec.files = Dir["app/**/*.rb", "config/routes.rb", "lib/**/*.rb", "README.md", "CHANGELOG.md", "LICENSE"]
   spec.required_ruby_version = ">= 3.2"
 
-  spec.add_dependency "activejob", "~> 8.1.0"
-  spec.add_dependency "actionpack", "~> 8.1.0"
-  spec.add_dependency "railties", "~> 8.1.0"
+  spec.add_dependency "activejob", ">= 7.1", "< 8.2"
+  spec.add_dependency "actionpack", ">= 7.1", "< 8.2"
+  spec.add_dependency "railties", ">= 7.1", "< 8.2"
+  # Job discovery uses Loader#cpath_expected_at.
+  spec.add_dependency "zeitwerk", "~> 2.6", ">= 2.6.9"
 end

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Allow Rails 7.1 through 8.1 with Ruby 3.2 or newer.
+- Require Zeitwerk 2.6.9 or newer so job discovery can resolve files under
+  `app/jobs` without failing a worker request.
+
 ## 0.1.0 - 2026-12-14
 
 - Added a Rails engine that automatically mounts the worker endpoint at

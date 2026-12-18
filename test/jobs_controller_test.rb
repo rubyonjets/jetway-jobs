@@ -19,8 +19,8 @@ end
 
 class WorkerTestApp < Rails::Application
   config.root = __dir__
-  config.load_defaults 8.1
-  config.eager_load = false
+  config.load_defaults Rails.gem_version.segments.first(2).join(".")
+  config.eager_load = ENV["EAGER_LOAD"] == "1"
   config.logger = Logger.new(WORKER_LOG)
   config.secret_key_base = "jetway-jobs-fixture"
   config.x.jetway.schedule_handlers = -> { {"tick" => ->(time) { PERFORMED_JOBS << time }} }
@@ -45,7 +45,7 @@ class JobsControllerTest < Minitest::Test
     @config.schedule_handlers = @previous_handlers
   end
 
-  def test_discovers_namespaced_jobs_without_eager_loading
+  def test_discovers_namespaced_jobs
     assert_equal 204, deliver(job_payload("Reports::DemoJob")).status
     assert_equal ["hello"], PERFORMED_JOBS
   end

@@ -90,9 +90,14 @@ For local engine development, you can temporarily use a Bundler path
 dependency. Jetway stages the app directory for the image build, so switch
 back to the published gem when building from an app checkout.
 
-With Rails 8.1 and Minitest installed, run the engine tests locally.
+The published 0.1.0 gem requires Rails 8.1. The development version targets
+Ruby 3.2 or newer and Rails 7.1 through 8.1. Job discovery requires
+Zeitwerk 2.6.9 or newer.
+
+Run the engine tests with the app’s Rails version and Minitest installed.
 
     ruby -Ilib test/jobs_controller_test.rb
+    EAGER_LOAD=1 AWS_LWA_PASS_THROUGH_PATH=/custom/jobs ruby -Ilib test/jobs_controller_test.rb
 
 ## Release
 
